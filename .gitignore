@@ -1,10 +1,21 @@
+# Database lokal
+*.db
+*.sqlite
+*.sqlite3
 
+# Data wajah
+app/data/faces/
+data/faces/
+
+# Python
 .venv/
-venv/
 __pycache__/
-*.py[cod]
+
+# Frontend
 node_modules/
 dist/
+
+# Environment
 .env
 .env.*
 !.env.example
