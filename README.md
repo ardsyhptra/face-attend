@@ -18,14 +18,6 @@ FaceAttend adalah project aplikasi absensi berbasis pengenalan wajah yang dikemb
 - **Computer Vision:** OpenCV
 - **Database:** SQLite
 
-## Menjalankan Project
-
-Petunjuk instalasi dependency dan menjalankan frontend maupun backend akan ditambahkan sesuai konfigurasi project.
-
-## Keamanan
-
-Jangan mengunggah file `.env`, password, API key, foto wajah pribadi, atau database yang berisi data mahasiswa sungguhan ke repository publik.
-
 ## Status Project
 
 Dalam tahap pengembangan.
