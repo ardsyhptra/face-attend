@@ -1,0 +1,295 @@
+
+import { useState } from "react";
+import "./App.css";
+
+const menuItems = [
+  { id: "dashboard", label: "Dashboard", icon: "▦" },
+  { id: "attendance", label: "Absensi Wajah", icon: "◎" },
+  { id: "students", label: "Data Mahasiswa", icon: "♙" },
+  { id: "history", label: "Riwayat Absensi", icon: "▤" },
+];
+
+function App() {
+  const [activePage, setActivePage] = useState("dashboard");
+
+  const pageTitles = {
+    dashboard: "Dashboard",
+    attendance: "Absensi Wajah",
+    students: "Data Mahasiswa",
+    history: "Riwayat Absensi",
+  };
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-icon">F</div>
+          <div>
+            <h1>FaceAttend</h1>
+            <p>SMART ATTENDANCE</p>
+          </div>
+        </div>
+
+        <div className="nav-caption">MENU UTAMA</div>
+
+        <nav className="navigation">
+          {menuItems.map((item) => (
+            <button
+              key={item.id}
+              className={`nav-item ${
+                activePage === item.id ? "active" : ""
+              }`}
+              onClick={() => setActivePage(item.id)}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              <span>{item.label}</span>
+              {activePage === item.id && <span className="active-dot" />}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="system-indicator">
+            <span className="status-dot" />
+            <div>
+              <strong>Face Engine</strong>
+              <p>UI mode · Backend belum dicek</p>
+            </div>
+          </div>
+          <p className="sidebar-version">FACEATTEND UI · V1.0</p>
+        </div>
+      </aside>
+
+      <main className="main-content">
+        <header className="topbar">
+          <div>
+            <p className="breadcrumb">FACEATTEND / OVERVIEW</p>
+            <h2>{pageTitles[activePage]}</h2>
+          </div>
+          <div className="topbar-right">
+            <span className="environment-label">
+              <span className="status-dot" />
+              DEVELOPMENT
+            </span>
+            <div className="avatar">A</div>
+          </div>
+        </header>
+
+        {activePage === "dashboard" && (
+          <section className="page-content">
+            <div className="welcome-section">
+              <div>
+                <p className="eyebrow">FACE RECOGNITION SYSTEM</p>
+                <h3>Selamat datang di FaceAttend<span>.</span></h3>
+                <p className="muted">
+                  Kelola kehadiran mahasiswa melalui sistem pengenalan wajah.
+                </p>
+              </div>
+              <button
+                className="primary-button"
+                onClick={() => setActivePage("attendance")}
+              >
+                <span>◎</span> Mulai Absensi
+              </button>
+            </div>
+
+            <div className="stats-grid">
+              <StatCard
+                icon="♙"
+                label="Total Mahasiswa"
+                value="—"
+                note="Menunggu koneksi backend"
+              />
+              <StatCard
+                icon="✓"
+                label="Hadir Hari Ini"
+                value="—"
+                note="Data absensi belum terhubung"
+              />
+              <StatCard
+                icon="◷"
+                label="Terlambat"
+                value="—"
+                note="Data absensi belum terhubung"
+              />
+              <StatCard
+                icon="◎"
+                label="Pengenalan Wajah"
+                value="Siap diuji"
+                note="Status kamera belum diperiksa"
+              />
+            </div>
+
+            <div className="dashboard-grid">
+              <div className="panel camera-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h4>Absensi Wajah</h4>
+                    <p>Pratinjau modul kamera</p>
+                  </div>
+                  <span className="outline-tag">CAMERA MODULE</span>
+                </div>
+
+                <div className="camera-placeholder">
+                  <div className="scan-frame">
+                    <span className="corner top-left" />
+                    <span className="corner top-right" />
+                    <span className="corner bottom-left" />
+                    <span className="corner bottom-right" />
+                    <div className="face-symbol">◎</div>
+                    <div className="scan-line" />
+                  </div>
+                  <h5>Kamera belum dibuka</h5>
+                  <p>Buka halaman absensi untuk melanjutkan.</p>
+                </div>
+
+                <button
+                  className="secondary-button full-button"
+                  onClick={() => setActivePage("attendance")}
+                >
+                  Buka Modul Kamera <span>→</span>
+                </button>
+              </div>
+
+              <div className="panel activity-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h4>Aktivitas Sistem</h4>
+                    <p>Status antarmuka</p>
+                  </div>
+                  <span className="live-tag">
+                    <span className="status-dot" /> UI AKTIF
+                  </span>
+                </div>
+
+                <div className="activity-list">
+                  <Activity
+                    icon="✓"
+                    title="Frontend berhasil dimuat"
+                    detail="React dashboard"
+                    time="Sekarang"
+                  />
+                  <Activity
+                    icon="⌘"
+                    title="Backend FastAPI"
+                    detail="Koneksi belum diperiksa"
+                    time="—"
+                  />
+                  <Activity
+                    icon="◎"
+                    title="Pengenalan wajah"
+                    detail="Belum ada sesi aktif"
+                    time="—"
+                  />
+                </div>
+
+                <div className="info-note">
+                  <span>ⓘ</span>
+                  <p>
+                    Statistik dan aktivitas akan menampilkan data nyata setelah
+                    integrasi backend selesai.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activePage === "attendance" && (
+          <section className="page-content">
+            <div className="page-intro">
+              <p className="eyebrow">LIVE RECOGNITION</p>
+              <h3>Absensi Wajah</h3>
+              <p className="muted">
+                Halaman antarmuka untuk modul kamera FaceAttend.
+              </p>
+            </div>
+            <div className="panel attendance-placeholder">
+              <div className="large-camera-icon">◎</div>
+              <h4>Modul Kamera</h4>
+              <p>
+                Tampilan ini belum terhubung ke kamera FastAPI. Kita akan
+                mengintegrasikannya setelah UI dasar selesai.
+              </p>
+              <button
+                className="secondary-button"
+                onClick={() => setActivePage("dashboard")}
+              >
+                ← Kembali ke Dashboard
+              </button>
+            </div>
+          </section>
+        )}
+
+        {activePage === "students" && (
+          <section className="page-content">
+            <div className="page-intro">
+              <p className="eyebrow">STUDENT MANAGEMENT</p>
+              <h3>Data Mahasiswa</h3>
+              <p className="muted">
+                Halaman pengelolaan data mahasiswa akan dihubungkan ke SQLite.
+              </p>
+            </div>
+            <div className="panel empty-state">
+              <span className="empty-icon">♙</span>
+              <h4>Data belum dimuat</h4>
+              <p>Belum ada koneksi API pada halaman ini.</p>
+            </div>
+          </section>
+        )}
+
+        {activePage === "history" && (
+          <section className="page-content">
+            <div className="page-intro">
+              <p className="eyebrow">ATTENDANCE RECORDS</p>
+              <h3>Riwayat Absensi</h3>
+              <p className="muted">
+                Riwayat akan ditampilkan setelah fitur pencatatan kehadiran
+                tersedia di backend.
+              </p>
+            </div>
+            <div className="panel empty-state">
+              <span className="empty-icon">▤</span>
+              <h4>Belum ada riwayat</h4>
+              <p>Halaman ini masih menunggu integrasi API absensi.</p>
+            </div>
+          </section>
+        )}
+
+        <footer className="footer">
+          <span>© 2026 FaceAttend</span>
+          <span>Facial Recognition Attendance System</span>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, value, note }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-card-top">
+        <span className="stat-icon">{icon}</span>
+        <span className="stat-decoration">↗</span>
+      </div>
+      <p className="stat-label">{label}</p>
+      <h4 className="stat-value">{value}</h4>
+      <p className="stat-note">{note}</p>
+    </div>
+  );
+}
+
+function Activity({ icon, title, detail, time }) {
+  return (
+    <div className="activity-item">
+      <div className="activity-icon">{icon}</div>
+      <div className="activity-copy">
+        <strong>{title}</strong>
+        <p>{detail}</p>
+      </div>
+      <span className="activity-time">{time}</span>
+    </div>
+  );
+}
+
+export default App;
